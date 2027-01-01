@@ -429,7 +429,7 @@
           "id": "process-manager.app-flush-logs",
           "titleKey": "operations.app-flush-logs.title",
           "scope": "resource",
-          "risk": "change",
+          "risk": "destructive",
           "permission": "use",
           "hostAccess": "edit",
           "when": {
@@ -439,8 +439,7 @@
           },
           "resource": "process-manager.app",
           "icon": "Eraser",
-          "dryRun": "describe",
-          "idempotent": true
+          "dryRun": "describe"
         },
         {
           "id": "process-manager.tail-logs",

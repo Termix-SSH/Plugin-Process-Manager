@@ -114,11 +114,13 @@
     "flush": "Clear logs",
     "confirm": {
       "stop": "Stop {{name}}?",
-      "delete": "Delete {{name}}?"
+      "delete": "Delete {{name}}?",
+      "flush": "Clear logs for {{name}}?"
     },
     "confirmDesc": {
       "stop": "The app stops until you start it again.",
-      "delete": "pm2 forgets this app. Its files stay."
+      "delete": "pm2 forgets this app. Its files stay.",
+      "flush": "This permanently clears the app’s recorded logs."
     }
   },
   "logs": {

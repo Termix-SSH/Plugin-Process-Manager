@@ -72,7 +72,7 @@ export function AppsView({
   }, [isVisible, load]);
 
   const run = async (app: AppRow, action: string) => {
-    if (action === "delete" || action === "stop") {
+    if (action === "delete" || action === "stop" || action === "flush") {
       const ok = await confirm({
         title: t(`apps.confirm.${action}`, { name: app.name }),
         description: t(`apps.confirmDesc.${action}`),

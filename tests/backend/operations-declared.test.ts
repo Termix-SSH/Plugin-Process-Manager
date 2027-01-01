@@ -61,6 +61,20 @@ describe("declared actions", () => {
     }
   });
 
+  it("keeps log clearing destructive and off automated surfaces", () => {
+    const action = manifest.contributes.operations.actions.find(
+      (entry) => entry.id === "process-manager.app-flush-logs",
+    );
+    expect(action).toMatchObject({
+      risk: "destructive",
+      permission: "use",
+      hostAccess: "edit",
+      dryRun: "describe",
+    });
+    expect(action?.idempotent).toBeUndefined();
+    expect(action?.surfaces).toBeUndefined();
+  });
+
   it("keeps destructive actions confirmed", () => {
     const destructive = operations.actions
       .filter((a) => a.risk === "destructive")
@@ -68,6 +82,7 @@ describe("declared actions", () => {
       .sort();
     expect(destructive).toEqual([
       "process-manager.app-delete",
+      "process-manager.app-flush-logs",
       "process-manager.kill-process",
     ]);
   });

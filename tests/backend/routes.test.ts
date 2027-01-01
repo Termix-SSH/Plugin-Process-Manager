@@ -189,6 +189,13 @@ describe("apps", () => {
     expect(logCall.command).not.toContain("sudo");
   });
 
+  it("refuses log clearing on a read-only host before dispatch", async () => {
+    s = await startServer({ hostSettings: { readOnly: true } });
+    const res = await s.request("POST", "/1/apps/pm2/api/flush", {});
+    expect(res.status).toBe(403);
+    expect(s.ssh.calls).toHaveLength(0);
+  });
+
   it("restarts a pm2 app as the login user", async () => {
     s = await startServer();
     s.ssh.replies.push({ match: "pm2 restart", stdout: "done\n" });

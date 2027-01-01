@@ -57,7 +57,9 @@
     "lucide-react": "^1.94.0"
   },
   "overrides": {
-    "glob@12": "^14.0.4",
+    "@deadendjs/swagger-jsdoc": {
+      "glob": "15.0.20"
+    },
     "minimatch@10": "^11.0.9"
   }
 }

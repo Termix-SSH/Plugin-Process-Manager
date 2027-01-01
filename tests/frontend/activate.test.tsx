@@ -163,6 +163,17 @@ describe(`${manifest.id} activate`, () => {
     expect(screen.getByText("SIGKILL".replace("SIG", ""))).toBeTruthy();
   });
 
+  it("confirms clearing app logs before calling the native API", async () => {
+    const client = api() as unknown as { get: ReturnType<typeof vi.fn>; post: ReturnType<typeof vi.fn> };
+    rendered = await renderWithApp(plugin, { manifest, locales, api: client as never });
+    rendered.renderTab("process-manager", { isVisible: true, host });
+    fireEvent.click(await screen.findByText(locales.tab.viewApps));
+    const clear = await screen.findByTitle(locales.apps.flush);
+    fireEvent.click(clear);
+    expect(await screen.findByText("Clear logs for api?")).toBeTruthy();
+    expect(client.post).not.toHaveBeenCalled();
+  });
+
   it("shows the apps", async () => {
     rendered = await renderWithApp(plugin, {
       manifest,
